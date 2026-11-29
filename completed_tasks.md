@@ -1,5 +1,30 @@
 # Completed tasks
 
+## Session 31 — 2026-11-29
+
+- **[K17] [O3] done:** deployed the TTK 82 + TBK 146 legal keeping rule (`d1cbbe1`), the approved privacy template and
+  the admin sign-in return (`d380386`) on his pick "Deploy now (Recommended)". 543 passed and typecheck clean first;
+  API a0223bbc, admin 64fcdced, images f76f54ac (previous 4db19d9c, e2021eb1, db67c4ea; D1 bookmark in
+  `memory/ulak-live-state.md`). Read back live: `LEGAL_KEEP_YEARS "10"` and no `LEGAL_KEEP_DAYS` in the upload; an
+  unsigned `/mail?x=1` redirects to `/auth/login?next=%2Fmail%3Fx%3D1`; the API's 401 keeps `{error, retryable,
+  detail}`; two outbox runs and the 10:17 hourly run with no exceptions, 0 legal copies purged; still 3 legal copies.
+  Both clients lettered it is live and asked their monthly mail kinds and volume (the first answered: 32 kinds, not
+  counted yet). S30's record said 546 tests; 543 now, gap not traced (no test failed or skipped).
+- **[K18] done:** seller of record explained in plain words; his pick "Take it off my list (Recommended)": the company is
+  the seller per the operations project's S264; the payment provider's answer stays operations' work (lettered).
+- **[K19] [O2] done:** phase 2 explained on his "Elaborate"; he answered "tell me what I need to do and I will": the
+  four mailbox forward-test steps given; operations lettered to read the file and close read 10 and the AI row.
+- **His order S31:** "tell the idiot (COO) that every project only asks questions about their own project. No agent
+  mixes and matches rulings made in different projects." - lettered to the operations project word for word; memory note
+  `ulak-own-project-questions-only`.
+- **K232 (the operations project's S387/S388):** later-words run, 9 LATER lines; Q1 his pick "Not same, line stays"; Q2 he did not
+  understand ("I don't understand what you're trying to do ..."), questions stopped, 7 unasked, nothing changed;
+  operations lettered his words.
+- **Rule lines not his (the operations project's S385):** rate-limits note marked agent addition (unapproved); first-client note given
+  his S4 words; spec decision 2 marked agent record (`7c34d78`).
+- **Mailbox:** 19 letters and 2 live messages read, acted on, archived; answers to a consumer app (spec approved S13, sign-in
+  mail is phase 4), a notices client (URL, app waits his word), operations.
+
 ## Session 30 — 2026-11-26
 
 - **[K15] done:** rules review gates audit (`90f56af`; `docs/rules-review/2026-11-26-gates-audit.md`). Eleven gates
