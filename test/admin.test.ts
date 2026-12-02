@@ -1,7 +1,8 @@
 import { env } from "cloudflare:test";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { generateKeyPair, exportJWK, SignJWT } from "jose";
-import { createApp, updateApp, findAppByKey, getApp } from "../src/core/apps";
+import { createApp, updateApp, findAppByKey, getApp, rotateNoticeKey, rotateSendKey } from "../src/core/apps";
+import { COPY_SCRIPT } from "../src/admin/views/layout";
 import { insertMessage, getMessage } from "../src/core/messages";
 import { getImage } from "../src/core/images";
 import { createSession, readSession } from "../src/core/auth/session";
@@ -142,10 +143,11 @@ describe("admin surface", () => {
     expect(await shown("status=completed")).toEqual(["beta"]);
     expect(await shown("app=demo&status=pending")).toEqual(["alpha"]);
   });
-  it("sends the full set of protective headers: no scripts, no framing, no foreign form targets", async () => {
+  it("sends the full set of protective headers: only the copy script, no framing, no foreign form targets", async () => {
     const res = await req("/");
+    const hash = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(COPY_SCRIPT)))));
     expect(res.headers.get("content-security-policy")).toBe(
-      `default-src 'none'; style-src 'unsafe-inline'; img-src ${E.IMAGES_URL}; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
+      `default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'; img-src ${E.IMAGES_URL}; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
     );
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
     expect(res.headers.get("referrer-policy")).toBe("no-referrer");
@@ -294,6 +296,42 @@ describe("admin surface", () => {
       expect(await res.text(), path).toBe(reason);
     }
   });
+  it("a first notice or send key is made without a warning; a replacement asks first", async () => {
+    const before = await (await req("/apps")).text();
+    expect(before).not.toContain("Its current notice key stops working");
+    expect(before).not.toContain("Its current send key stops working");
+    expect(before).toContain('<form class="inline" method="post" action="/apps/demo/notice-key">');
+    expect(before).toContain('<form class="inline" method="post" action="/apps/demo/send-key">');
+    await reveal(await form("/apps/demo/notice-key", {}));
+    await reveal(await form("/apps/demo/send-key", {}));
+    const after = await (await req("/apps")).text();
+    expect(after).toContain("Make a new notice key for demo? Its current notice key stops working at once.");
+    expect(after).toContain("Make a new send key for demo? Its current send key stops working at once.");
+  });
+  it("a shown-once key opens in our pop-up: an x, a click outside closes, a copy button, the last-time reminder", async () => {
+    for (const [post, fields, page, secret] of [
+      ["/apps/demo/notice-key", {}, "/apps", /ulak_notice_demo_[0-9a-f]{48}/],
+      ["/tokens", { name: "laptop" }, "/tokens", /ulak_admin_[0-9a-f]{48}/],
+    ] as const) {
+      const res = await form(post, fields);
+      // The redirect's fragment opens the pop-up through :target, the panel's other dialogs' way.
+      expect(res.headers.get("location"), post).toBe(`${page}#shown`);
+      const { text } = await reveal(res);
+      const shown = text.match(/<section class="dialog" id="shown"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+      expect(shown, post).toBeDefined();
+      expect(shown!.match(/<code id="shown-key">([^<]+)<\/code>/)?.[1], post).toMatch(secret);
+      expect(shown, post).toContain('<a class="backdrop" href="#_"');
+      expect(shown, post).toContain('<a class="close" href="#_"');
+      expect(shown, post).toMatch(/<button type="button" data-copy="shown-key"><svg[\s\S]*?<\/svg><span> Copy<\/span><\/button>/);
+      expect(shown, post).toContain("This is the last time this key is shown.");
+      // The script on the page is byte for byte the one the CSP's hash allows.
+      expect(text, post).toContain(`<script>${COPY_SCRIPT}</script>`);
+    }
+    // A plain read shows no pop-up and no script.
+    const plain = await (await req("/apps")).text();
+    expect(plain).not.toContain('id="shown"');
+    expect(plain).not.toContain("<script>");
+  });
   it("the apps page issues a notice key, shown once and marked as server-only, and then says one exists", async () => {
     expect(await (await req("/apps")).text()).toContain("no notice key");
     const issued = (await reveal(await form("/apps/demo/notice-key", {}))).text;
@@ -368,7 +406,7 @@ describe("without a session secret the panel fails closed", () => {
   });
 });
 
-// The panel is server-rendered with a CSP that forbids scripts, so the browser-side stores a
+// The panel is server-rendered with a CSP that allows one script, the copy button, which stores nothing, so the browser-side stores a
 // signed-in admin can leave behind are exactly these: the two cookies the panel sets, the HTTP
 // cache, and the browser's own form-autofill memory. Sign-out has to empty all of them, and the
 // sign-in that consumed the OAuth state must not leave that state lying around either.
@@ -411,6 +449,9 @@ describe("sign-out leaves the browser a stranger", () => {
       ["/apps", ["/apps/demo/rotate", "/apps/demo/notice-key", "/apps/demo/send-key"]],
       ["/tokens", [`/tokens/${t.id}/revoke`]],
     ];
+    // A notice or send key cuts something off only once one exists.
+    await rotateNoticeKey(env.DB, "demo");
+    await rotateSendKey(env.DB, "demo");
     for (const [path, actions] of pages) {
       const page = await (await req(path)).text();
       // Shut until its link targets it, and one id per dialog, or a link opens another action's dialog.
@@ -426,8 +467,10 @@ describe("sign-out leaves the browser a stranger", () => {
         expect(dialog, `${path} ${action}`).toBeDefined();
         expect(dialog![2], `${path} ${action}`).toMatch(/<p [^>]*>[^<]+\?/);
         expect(page, `${path} ${action}`).toContain(`href="#${dialog![1]}"`);
-        // Cancel names a fragment nothing has, so it closes without scrolling to the top.
-        expect(dialog![2], `${path} ${action}`).toContain('href="#_"');
+        // Cancel, the x and the backdrop name a fragment nothing has, so it closes without scrolling to the top.
+        expect(dialog![2], `${path} ${action}`).toContain('<a class="backdrop" href="#_"');
+        expect(dialog![2], `${path} ${action}`).toContain('<a class="close" href="#_"');
+        expect(dialog![2], `${path} ${action}`).toContain('<a href="#_">Cancel</a>');
       }
     }
   });

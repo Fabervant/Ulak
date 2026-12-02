@@ -1,6 +1,6 @@
 import { html } from "hono/html";
 import type { AppRow } from "../../core/apps";
-import { confirmAction } from "./layout";
+import { confirmAction, keyDialog } from "./layout";
 
 const KEY_NOTES = {
   app: "Put it in that app's own config now:",
@@ -8,13 +8,14 @@ const KEY_NOTES = {
   send: "Put it on that app's server only, never in a web page. It sends mail as this app:",
 } as const;
 
+/** A first key cuts nothing off, so it is made without a question. */
+const plainPost = (label: string, action: string, csrf: string) =>
+  html`<form class="inline" method="post" action="${action}"><input type="hidden" name="csrf" value="${csrf}" /><button>${label}</button></form>`;
+
 /** `newKey` is shown once: the app key goes in the app's config, the notice and send keys on its server only. */
 export function appsView(apps: AppRow[], csrf: string, newKey?: { id: string; key: string; notice?: boolean; send?: boolean }) {
   const which = newKey?.send ? "send" : newKey?.notice ? "notice" : "app";
-  return html`${newKey
-      ? html`<p class="warn">${which === "app" ? "Key" : which === "notice" ? "Notice key" : "Send key"} for <strong>${newKey.id}</strong>, shown once. ${KEY_NOTES[which]}</p>
-          <pre><code>${newKey.key}</code></pre>`
-      : ""}
+  return html`${newKey ? keyDialog(`${which === "app" ? "Key" : which === "notice" ? "Notice key" : "Send key"} for ${newKey.id}`, KEY_NOTES[which], newKey.key) : ""}
     <table>
       <tr><th>app</th><th>retention days, images, owner notices, allowed origins; mail: From name, kinds, labels</th><th></th></tr>
       ${apps.map(
@@ -36,8 +37,12 @@ export function appsView(apps: AppRow[], csrf: string, newKey?: { id: string; ke
           </td>
           <td>
             ${confirmAction(`rotate-${a.id}`, "Rotate key", `Rotate the key of ${a.id}? Its current key stops working at once, until the app's config holds the new one.`, `/apps/${a.id}/rotate`, csrf)}
-            ${confirmAction(`notice-${a.id}`, "New notice key", `Make a new notice key for ${a.id}? Its current notice key stops working at once.`, `/apps/${a.id}/notice-key`, csrf)}
-            ${confirmAction(`send-${a.id}`, "New send key", `Make a new send key for ${a.id}? Its current send key stops working at once.`, `/apps/${a.id}/send-key`, csrf)}
+            ${a.has_notice_key
+              ? confirmAction(`notice-${a.id}`, "New notice key", `Make a new notice key for ${a.id}? Its current notice key stops working at once.`, `/apps/${a.id}/notice-key`, csrf)
+              : plainPost("New notice key", `/apps/${a.id}/notice-key`, csrf)}
+            ${a.has_send_key
+              ? confirmAction(`send-${a.id}`, "New send key", `Make a new send key for ${a.id}? Its current send key stops working at once.`, `/apps/${a.id}/send-key`, csrf)
+              : plainPost("New send key", `/apps/${a.id}/send-key`, csrf)}
             ${a.has_notice_key ? "notice key set" : "no notice key"}; ${a.has_send_key ? "send key set" : "no send key"}
           </td>
         </tr>`,

@@ -4,7 +4,7 @@ import type { Env } from "../core/env";
 import { statusList } from "../core/env";
 import { ApiError } from "../core/errors";
 import { requireAdmin, readForm, CsrfError, logAuthFailure, dropCookies, type AdminVars } from "./auth";
-import { layout } from "./views/layout";
+import { layout, copyScriptHash } from "./views/layout";
 import { listView } from "./views/list";
 import { detailView } from "./views/detail";
 import { appsView } from "./views/apps";
@@ -30,10 +30,10 @@ import { sha256Hex, timingSafeEqual } from "../core/ids";
 type Ctx = { Bindings: Env; Variables: AdminVars };
 const app = new Hono<Ctx>();
 
-// No JavaScript anywhere on the surface; the CSP enforces that.
+// One script on the whole surface, the shown-once key's copy button; the CSP allows it by its hash and nothing else.
 app.use("*", async (c, next) => {
   await next();
-  c.res.headers.set("content-security-policy", `default-src 'none'; style-src 'unsafe-inline'; img-src ${c.env.IMAGES_URL}; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`);
+  c.res.headers.set("content-security-policy", `default-src 'none'; script-src 'sha256-${await copyScriptHash()}'; style-src 'unsafe-inline'; img-src ${c.env.IMAGES_URL}; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`);
   c.res.headers.set("x-content-type-options", "nosniff");
   c.res.headers.set("referrer-policy", "no-referrer");
   c.res.headers.set("cache-control", "no-store");
@@ -166,7 +166,7 @@ app.post("/m/:id/delete-user", async (c) => {
 type Shown = "apps" | "tokens";
 const shownOnce = async (c: Context<Ctx>, page: Shown, shown: unknown) => {
   c.header("set-cookie", revealCookie(await sealReveal(c.env.SESSION_SECRET ?? "", c.get("admin").sub, page, shown)), { append: true });
-  return c.redirect(`/${page}`, 303);
+  return c.redirect(`/${page}#shown`, 303);
 };
 const takeShown = async <T,>(c: Context<Ctx>, page: Shown): Promise<T | undefined> => {
   const sealed = getCookie(c, REVEAL_COOKIE);

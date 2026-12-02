@@ -1,12 +1,9 @@
 import { html } from "hono/html";
 import type { AdminTokenRow } from "../../core/auth/admintoken";
-import { confirmAction } from "./layout";
+import { confirmAction, keyDialog } from "./layout";
 
 export function tokensView(tokens: AdminTokenRow[], csrf: string, created?: { name: string; token: string }) {
-  return html`${created
-      ? html`<p class="warn">Token <strong>${created.name}</strong>, shown once:</p>
-          <pre><code>${created.token}</code></pre>`
-      : ""}
+  return html`${created ? keyDialog(`Token ${created.name}`, "Put it where it will live: the admin API or the MCP server's config.", created.token) : ""}
     <table>
       <tr><th>name</th><th>created</th><th>last used</th><th>revoked</th><th></th></tr>
       ${tokens.map(
