@@ -32,9 +32,8 @@ analytics.
 
 ## Why
 
-Only to read and answer your message. The operator uses an AI assistant, Claude by Anthropic
-(United States), to draft replies; the message text is sent to it for that purpose, and a person
-approves every reply before it is sent.
+Only to read and answer your message. A person reads your message and writes the reply; your
+message is not sent to any AI service.
 
 Legal basis: providing the app you use (the contract with you) and our legitimate interest in
 answering you and fixing errors in our apps (Turkish Personal Data Protection Law, art. 5(2)(c)

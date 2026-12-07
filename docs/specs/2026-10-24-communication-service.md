@@ -414,6 +414,13 @@ in that store. Operations would set up each store identity with the narrowest ro
    | Push services | device tokens, push texts | abroad | the same | O1 only |
    | Store APIs | reviews and replies | abroad | the same | O2 only |
 
+   **Rule beside the assistant row (Counsel S26, 2026-12-08):** no Fabervant agent session reads a message's text
+   (support messages, inbound replies, forwarded mailbox copies) from the admin panel, the database or an export:
+   each session is itself an AI service abroad. The privacy statement promises that a person reads the message and
+   nothing is sent to an AI service. If that ever changes, the published statement says so before the first message
+   is read (the assistant named, Claude by Anthropic, United States, with Anthropic back in the processor and
+   transfer lines), reviewed by Counsel first.
+
    Options 0, 1 and 2 keep the number of companies unchanged; only option 3 adds one. Phase 0 is not gated by this
    table: it builds the send path and sends nothing to a real person, and no existing flow waits on the standard
    contracts. What gates around it: the privacy-statement template read before phase 0 ships (read 4); each app's own
