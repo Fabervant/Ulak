@@ -1,8 +1,9 @@
 # ulak-mcp
 
 A small [Model Context Protocol](https://modelcontextprotocol.io) server that lets an assistant such
-as Claude Code read your Ulak support messages and, with your approval, reply to them. It wraps the
-Ulak admin API; Ulak itself calls no AI provider.
+as Claude Code list your Ulak support messages and, with your approval, post your replies and set
+statuses. It never passes on what a user wrote (text, contact address, context, images, replies):
+you read those on the admin surface. It wraps the Ulak admin API; Ulak itself calls no AI provider.
 
 ## Build
 
@@ -41,9 +42,9 @@ want when the assistant is working in that app's own repository.
 
 | Tool | Kind | What it does |
 |---|---|---|
-| `ulak_list_messages` | read | newest messages, filtered by app, status, since |
-| `ulak_get_message` | read | one message with locale, error, context, email, replies, image links |
-| `ulak_reply` | write | posts a reply the user sees inside their app |
+| `ulak_list_messages` | read | newest messages' particulars, filtered by app, status, since |
+| `ulak_get_message` | read | one message's particulars: version, platform, locale, status, dates, error flag, reply and image counts |
+| `ulak_reply` | write | posts a reply the user sees inside their app, as you wrote or approved it |
 | `ulak_set_status` | write | sets the message status |
 | `ulak_checks` | read | the deployment's result check |
 

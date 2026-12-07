@@ -10,11 +10,11 @@ this plan is built before the owner approves it.
 **Approved, built ahead, deployed after the gates:** agent recommendation, approved S23 ("Approve, build now (Recommended)")
 (agent recommendation, approved S23).
 
-**Goes live only after:** operations closes legal read 10 for each app whose channel opens (per app: its replies and
-its forwarded mailbox, including whether any of it can be seen by another person) and the AI-assistant row of read 1
-(the operator drafts replies with an assistant that has no known processing contract); the inbound subdomain's DNS
+**Goes live only after:** Counsel closes legal read 10 for each app whose channel opens (per app: its replies and
+its forwarded mailbox, including whether any of it can be seen by another person); the inbound subdomain's DNS
 (operations, with the owner's go); the owner's word on the deploy. Each app's channel opens on its own, after its own
-read 10: the per-app switches below stay off until then.
+read 10: the per-app switches below stay off until then. The AI-assistant row of read 1 is answered (Counsel S3,
+2026-12-04): no inbound text goes to the assistant; the operator reads each mail and writes the reply.
 
 **Legal reads answered by operations (2026-11-10, a legal reading, not advice):**
 - Read 7: the refund is due within 14 days of the notice **reaching the seller** (Distance Contracts Regulation art

@@ -4,8 +4,8 @@ Ulak (Turkish for *courier*) is a small, self-hostable support-message service f
 build. A user taps "contact support", writes a message (or the app sends a crash report on the
 user's behalf), and sends it. Ulak saves the message durably first, then pings you on Telegram.
 You read, classify and reply from one admin surface that shows every app, and the reply travels
-back to the user inside the app that sent it. An assistant such as Claude Code can read messages
-and draft replies through a token-protected API.
+back to the user inside the app that sent it. An assistant such as Claude Code can list messages,
+post your replies and set statuses through a token-protected API, without seeing what users wrote.
 
 One shared service, not a bot per app. Its point is a single place that can answer "has anyone
 written to me today" across everything you run.
@@ -102,9 +102,11 @@ uploaded image is orphaned. Point any uptime monitor at it. That check is the di
 ## Assistant access
 
 `mcp/` contains a Model Context Protocol server that wraps the admin API. Point Claude Code (or any
-MCP client) at it with an admin token and it can list and read messages, and, after your approval
-on each call, post a reply or set a status. Reply drafting happens in the assistant with your app's
-code in view, in the message's language. Ulak itself calls no AI provider. See `mcp/README.md`.
+MCP client) at it with an admin token and it can list messages and read their particulars (app,
+version, platform, language, status, dates, counts) and, after your approval on each call, post a
+reply or set a status. It never receives what a user wrote: the message text, contact address,
+context, images and replies stay on the admin surface, so users' personal text is not sent to the
+assistant's vendor. Ulak itself calls no AI provider. See `mcp/README.md`.
 
 ## Privacy
 

@@ -285,9 +285,12 @@ GET    /api/checks
 
 Admin tokens are created and revoked on the admin surface, stored hashed, and carry full admin
 scope. The repo ships an MCP (Model Context Protocol) server in `mcp/` that wraps this API so an
-assistant such as Claude Code can list and read messages, and, with the operator's approval on each
-call, post a reply or set a status. Reply drafting happens in the assistant, in the message's
-locale, with the app's code in view. Ulak itself calls no AI provider.
+assistant such as Claude Code can list messages and read their particulars, and, with the operator's
+approval on each call, post a reply or set a status. The assistant never receives what the sender
+wrote (text, context, contact address, account reference, error text, images, replies): the operator
+reads those on the admin surface and writes the reply; the assistant works only on text the operator
+writes with nothing from the sender in it. Legal ground: the communication spec, section 10, read 1.
+Ulak itself calls no AI provider.
 
 ## 13. Public repository rules
 

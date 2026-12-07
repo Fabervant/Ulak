@@ -409,7 +409,7 @@ in that store. Operations would set up each store identity with the narrowest ro
    | Mail vendor, option 2 | the same | the platform above | covered by the platform's row; new for every app's users | 0 |
    | Mail vendor, option 3 | the same | abroad | the same; a **new** company | 0 |
    | Telegram | text-free pings (app, label, counts, due dates) | abroad | none if they hold no personal data: confirm | 0 |
-   | The AI assistant the operator drafts replies with | support messages, inbound replies, forwarded mailbox copies (free text from the public) | abroad | no processing contract known (operations' processors table): **gate for phase 2**; until it is read, the operator drafts only from support-form text | 2 |
+   | The AI assistant the operator works with | nothing the public wrote: only text the operator writes with nothing from the sender in it (a general answer, a template), and a message's particulars without its text | abroad | answered (Counsel S3, 2026-12-04): no Art. 9 ground and no contract, so the public's text (support messages, inbound replies, forwarded mailbox copies) does not go to it; the operator reads each one and writes the reply. Ulak's assistant tools withhold the sender's text | - |
    | Apple (hidden-address relay) | mail to a person who chose a hidden address | abroad | the person's own choice: confirm | 0 |
    | Push services | device tokens, push texts | abroad | the same | O1 only |
    | Store APIs | reviews and replies | abroad | the same | O2 only |
@@ -418,7 +418,7 @@ in that store. Operations would set up each store identity with the narrowest ro
    table: it builds the send path and sends nothing to a real person, and no existing flow waits on the standard
    contracts. What gates around it: the privacy-statement template read before phase 0 ships (read 4); each app's own
    privacy text naming the vendor before that app's flow moves (phase 3); operations recording the chosen vendor's row
-   and its processing-contract position in its processors table. Phase 2 is gated by the AI-assistant row. The
+   and its processing-contract position in its processors table. The AI-assistant row no longer gates phase 2. The
    standard-contract signing and its notice stay a separate open item of the company's; no phase waits on it.
 2. **İYS:** every mail in phases 0-4 is transactional. `kind` is the app's own declaration, so each app's label list
    (one line per mail) goes to operations before its flow moves, which catches a promotional line inside a
@@ -457,7 +457,7 @@ in that store. Operations would set up each store identity with the narrowest ro
 |---|---|---|
 | 0 | Sending path on the chosen vendor (with option 1 or 2: the vendor account, its DNS and webhook, the Apple relay registration), the send key, `POST /v1/mail`, the outbox and the 5-minute retry, `GET /v1/mail/status`, delete by address, the outbox view | owner: decision 1; operations: DNS, legal read 4, the vendor's row in its processors table |
 | 1 | Legal documents mail; in each selling app the changed sale handler and the daily check job. **Removes the after-sale documents blocker only; other prerequisites for selling are outside Ulak.** | phase 0; the check whether the payment provider's own receipt carries part of the duty (it may shrink this phase); decision 2; legal reads 3, 6, 11 |
-| 2 | Inbound replies and withdrawal clocks; mailbox forwarding if chosen | phase 0; the inbound subdomain's DNS; decision 5; legal reads 7, 9, 10; the AI-assistant row of read 1 |
+| 2 | Inbound replies and withdrawal clocks; mailbox forwarding if chosen | phase 0; the inbound subdomain's DNS; decision 5; legal reads 7, 9, 10 |
 | 3 | Each app's other mails, one app at a time | the app's privacy text and label list (legal reads 2, 4) |
 | 4 | Sign-in mails, one app at a time, the app's own path kept | phases 0-3 proven live |
 
