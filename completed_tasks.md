@@ -1,5 +1,30 @@
 # Completed tasks
 
+## Session 33 — 2026-12-08
+
+- **[K23] done (`185f5ca`):** `CLEARED` exported from `src/core/mail/outbox.ts`; `webhook.ts` uses it instead of its
+  own copy. New test (`test/mail.test.ts`, "every event clears the same columns...") fills every listed column and
+  checks all four event types empty them; red on a copy missing one column. A bounce fixture in the same file held a
+  drifted copy (no `next_attempt_at`); it uses the shared list now.
+- **Legal ruling, the assistant reads no public text (`e137185`, `7014e42`):** the MCP read tools return only an
+  allow-list (`mcp/src/view.ts`: app, version, platform, locale, status, dates, error flag, reply and image counts),
+  test red when `message` is allowed. The bridge was configured nowhere on the operator's PC, so nothing had been
+  flowing. Spec section 12, the communication spec's section 10 row (plus the reviewer's condition: no agent session
+  reads message text from the panel, the database or an export) and the phase 2 gate list changed; the privacy
+  template's "Why" now says a person reads and writes the reply and no AI service gets the message (reviewed and
+  cleared before the change). Two client apps whose own pages still name the assistant were lettered.
+- **Hygiene gap closed (`6a88437`):** `scripts/hygiene-manifest.mjs` also scans each changed file as every commit not
+  yet on a remote left it; proven on a scratch branch (a name added then removed went red on the first commit).
+- **CLAUDE.md:** the own-codebase line deleted; the global rules carry it (`d13539f`).
+- **Test audit (operations S420 rule):** one test changed after going red (`3abc5a3`, image served bytes; cause proven in
+  `docs/seam-audit.md`); no claim rests on a stand-in. Google sign-in and Telegram delivery have no automated test
+  against the real services, only hand checks. List given to the owner in S33.
+- **Backup (operations R53):** conditions sent and accepted: 30-day rolling encrypted copy of D1 and R2, legal
+  documents alone up to their keep date, the hash-secret file included, restore scratch deleted the same day; copies
+  stay on a disk inside the operator's PC. Operations runs it.
+- **17 letters read, acted on, archived** (two live replies saved as letters); the rest needed nothing (no model
+  choice, nothing sold, no counter, staff exemption from the test split with full runs 40-58 s).
+
 ## Session 32 — 2026-12-02
 
 - **[K20] done:** his pick "Yes, make it now (Recommended)": a fourth notices-only app made on the live instance
