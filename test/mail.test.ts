@@ -6,7 +6,7 @@ import { createApp, updateApp, rotateSendKey, rotateKey } from "../src/core/apps
 import { vendorTransport } from "../src/core/mail/vendor";
 import { addrHash } from "../src/core/mail/hash";
 import { runOutbox } from "../src/core/mail/job";
-import { insertMail } from "../src/core/mail/outbox";
+import { CLEARED, insertMail } from "../src/core/mail/outbox";
 import { validateMail } from "../src/core/mail/validate";
 import { tellFailures } from "../src/core/mail/job";
 import { runScheduled } from "../src/core/retention";
@@ -348,6 +348,21 @@ describe("the vendor's events", () => {
     expect((await send(key)).status).toBe(422);
   });
 
+  it("every event clears the same columns as the outbox's closing writes", async () => {
+    const cleared = CLEARED.split(",").map((c) => c.trim().replace(/=NULL$/, ""));
+    expect(cleared).toContain("text_body");
+    const key = await mailApp();
+    for (const object of ["hardbounce", "fbl_complaint", "softbounce", "email_delivered"]) {
+      const { id } = await (await send(key, { to: `${object}@example.org` })).json<{ id: string }>();
+      await env.DB.prepare(`UPDATE mails SET ${cleared.map((c) => `${c}='x'`).join(", ")} WHERE id=?`).bind(id).run();
+      const before = await row(id);
+      for (const c of cleared) expect(before[c], `${object} ${c} before`).not.toBeNull();
+      expect((await event(id, object)).status).toBe(200);
+      const after = await row(id);
+      for (const c of cleared) expect(after[c], `${object} ${c}`).toBeNull();
+    }
+  });
+
   it("reads the event's name when the vendor sends it as a list, as its console's preview shows", async () => {
     const key = await mailApp();
     const { id } = await (await send(key)).json<{ id: string }>();
@@ -529,7 +544,7 @@ describe("review findings of the first build", () => {
     const key = await mailApp();
     replies.push(async () => {
       // The vendor's bounce report lands before Ulak records the vendor's answer.
-      await env.DB.prepare("UPDATE mails SET status='bounced', lease_until=NULL, to_addr=NULL, subject=NULL, text_body=NULL, html_body=NULL").run();
+      await env.DB.prepare(`UPDATE mails SET status='bounced', ${CLEARED}`).run();
       return new Response('{"request_id":"req-1"}', { status: 200 });
     });
     const res = await send(key);

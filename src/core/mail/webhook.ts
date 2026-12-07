@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "../ids";
 import { hmacBase64, scrubAddresses } from "./hash";
 import { legalIdForEvent, openAlert, stampDelivered, stampSentFromEvent } from "./legal";
+import { CLEARED } from "./outbox";
 
 export const WEBHOOK_TOLERANCE_MS = 5 * 60_000;
 
@@ -126,23 +127,22 @@ async function applyToMail(db: D1Database, ev: MailEvent, now: string): Promise<
   const key = ev.ref ?? ev.requestId;
   // Any event proves the vendor has the mail, even one Ulak still holds as queued after a lost answer:
   // its content goes, and it is never sent again.
-  const gone = "to_addr=NULL, subject=NULL, text_body=NULL, html_body=NULL, lease_until=NULL, next_attempt_at=NULL";
   let stmt: D1PreparedStatement;
   switch (ev.type) {
     case "hardbounce":
-      stmt = db.prepare(`UPDATE mails SET status='bounced', ${gone}, last_error=?, last_activity_at=? WHERE ${where}`).bind(`hard bounce: ${ev.reason}`, now, key);
+      stmt = db.prepare(`UPDATE mails SET status='bounced', ${CLEARED}, last_error=?, last_activity_at=? WHERE ${where}`).bind(`hard bounce: ${ev.reason}`, now, key);
       break;
     case "complaint":
-      stmt = db.prepare(`UPDATE mails SET status='complained', ${gone}, last_error=?, last_activity_at=? WHERE ${where}`).bind("spam complaint", now, key);
+      stmt = db.prepare(`UPDATE mails SET status='complained', ${CLEARED}, last_error=?, last_activity_at=? WHERE ${where}`).bind("spam complaint", now, key);
       break;
     case "softbounce":
       stmt = db
-        .prepare(`UPDATE mails SET status=CASE status WHEN 'queued' THEN 'sent' ELSE status END, ${gone}, last_error=?, last_activity_at=? WHERE ${where}`)
+        .prepare(`UPDATE mails SET status=CASE status WHEN 'queued' THEN 'sent' ELSE status END, ${CLEARED}, last_error=?, last_activity_at=? WHERE ${where}`)
         .bind(`soft bounce: ${ev.reason}`, now, key);
       break;
     case "delivered":
       // A bounce or complaint that arrived first is not overwritten by a late delivery event.
-      stmt = db.prepare(`UPDATE mails SET status='delivered', ${gone}, delivered_at=?, last_activity_at=? WHERE ${where} AND status IN ('sent','queued','delivered')`).bind(now, now, key);
+      stmt = db.prepare(`UPDATE mails SET status='delivered', ${CLEARED}, delivered_at=?, last_activity_at=? WHERE ${where} AND status IN ('sent','queued','delivered')`).bind(now, now, key);
       break;
   }
   return (await stmt.run()).meta.changes > 0;

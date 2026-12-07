@@ -47,8 +47,9 @@ const HOUR = 60;
 const idempotencyStart = (now: string): string => addMinutes(now, -IDEMPOTENCY_DAYS * 24 * HOUR);
 
 /** What a mail loses once the vendor has it or Ulak stops trying it: its lease, its next try, the
- *  plain address and the content. Every closing write here sets these, so none keeps a body behind. */
-const CLEARED = "lease_until=NULL, next_attempt_at=NULL, to_addr=NULL, subject=NULL, text_body=NULL, html_body=NULL";
+ *  plain address and the content. Every closing write, here and in the vendor's events, sets these,
+ *  so none keeps a body behind. */
+export const CLEARED = "lease_until=NULL, next_attempt_at=NULL, to_addr=NULL, subject=NULL, text_body=NULL, html_body=NULL";
 
 /** Minutes to wait after the n-th failed attempt: 5, 10, 20, 40, then every hour. */
 export const backoffMinutes = (n: number): number => Math.min(5 * 2 ** Math.max(0, n - 1), HOUR);
