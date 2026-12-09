@@ -1,5 +1,11 @@
 # Completed tasks
 
+## Session 35 — 2026-12-09
+
+- **Project brief (roadmap R27, R46):** `CLAUDE.md` rewritten as the brief: what Ulak is, where the client contract and specs are, run/test/release/check, Decisions sorted (no end-user accounts S13, Google-only admin S27, external communication S11, footer and quality-score line skipped while no public screen, owner operations S274), invariants and traps. State, goal, the client list (four apps), hostnames and identifiers moved to the git-ignored `private/brief.md`, which `CLAUDE.md` imports, because the repository is public; `.gitignore` gains `private/`. The public-repository name test caught one line and it was reworded.
+- **Letters:** the operations project told in one line that the brief is written; its S452 letter (first R53 copy and restore check passed) archived.
+- **Not done:** the privacy-template backup line to Counsel, now unblocked; the next session's first item.
+
 ## Session 34 — 2026-12-09
 
 - **R53 backup of D1 and R2 (the operations project runs it):** answered its plan by letter: the copy may run now,

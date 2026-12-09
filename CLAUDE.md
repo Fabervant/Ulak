@@ -1,24 +1,80 @@
 # Ulak
 
-Self-hostable support-message service: apps POST messages, the operator is pinged on Telegram,
-replies travel back by polling. Spec: `docs/spec.md`. Plan: `docs/superpowers/plans/`.
+Project brief, written as the company's project-brief standard says. This repository is public, so
+this file names nothing else of the operator's: the state, the client list, the places and the
+identifiers sit in the git-ignored part imported below, which loads with this file.
 
-## Stack
-TypeScript on Cloudflare Workers. Three Workers (`src/api`, `src/admin`, `src/images`) over one
-D1 database and one R2 bucket. Domain logic in `src/core` has no HTTP dependency. Hono for
-routing, `jose` for OpenID Connect, Vitest with the Cloudflare Workers plugin for tests.
+@private/brief.md
 
-## Conventions
-- `npm test` runs `vitest run --reporter verbose`; never a quiet reporter.
+## 1. What it is
+A self-hostable communication service. Apps send support messages, crash reports, owner notices and
+transactional or legal mail through one HTTPS API; the operator is pinged on Telegram, reads and
+answers in an admin panel, and replies travel back to the app by polling. It serves the operator's
+own apps as a shared service and earns nothing by itself: its value is that no app builds its own
+support, notice or mail channel. MIT-licensed, so anyone may run their own copy.
+
+## 2-3. State, goal, who uses it
+In `private/brief.md` (imported above). The to-do list and the owner's open orders: `memory/todo.md`.
+
+## 4. Where the interface and the rules are written
+- The contract an app integrates against: `docs/client-contract.md` (messages, polling, deletion,
+  images, notices, mail, legal documents, CORS). Any change to it is told to every app it affects,
+  and their answer is awaited, before it is built.
+- The behaviour: `docs/spec.md` (support channel and owner notices) and
+  `docs/specs/2026-10-24-communication-service.md` (mail, legal documents, inbound mail, phases;
+  approved by the owner 2026-10-28).
+- Running a copy: `docs/self-hosting.md`. The privacy text an operator publishes:
+  `docs/privacy-statement.md`.
+- Plans: `docs/superpowers/plans/`. Where each test double meets the real platform:
+  `docs/seam-audit.md` and `test/seams.test.ts`.
+- Code: three Cloudflare Workers (`src/api`, `src/admin`, `src/images`) over one D1 database and one
+  R2 bucket; domain logic in `src/core` has no HTTP dependency. Hono for routing, `jose` for OpenID
+  Connect, Vitest with the Cloudflare Workers plugin for tests. `mcp/` is the operator's assistant
+  tool over the admin API.
+
+## 5. Run, test, release, check
+- `npm test` runs `vitest run --reporter verbose` (never a quiet reporter); `pretest` first rebuilds
+  `test/hygiene-manifest.json`, which the public-repository test scans. `npm run typecheck`.
+- Local: `npm run dev:api`, `dev:admin`, `dev:images`; `npm run migrate:local`.
+- Release: `npm run migrate:remote` when a migration is new, then `deploy:api`, `deploy:admin`,
+  `deploy:images` as changed (`deploy:api` first checks the mail settings). A deploy reaches the
+  apps in use, so it waits for the owner's word. Note the version ids and a D1 bookmark before it.
+- Check for real: read the live Worker with a throwaway app and `npx wrangler tail` (method in
+  memory), then remove what the probe made. Admin screens: render locally and shoot with headless
+  Edge; the live panel needs the owner's Google sign-in, so ask him for one look.
+- The pre-push hook refuses a push when gitleaks finds a secret or an affected test fails.
+
+## 6. Decisions in force
+- No end-user accounts: Ulak knows a user only by the app's opaque `user_ref` (2026-10-28, the
+  spec; agent recommendation, approved S13).
+- The admin panel signs in with Google only; the three-way sign-in rule covers sign-ins the public
+  uses (2026-11-15; agent recommendation, approved S27).
+- Ulak carries the apps' communication with people outside the company, both ways (owner S11: "it
+  will handle all the external communication of all our apps"); messages between the company's
+  own agents and the company mailbox are not Ulak's (scope as read in the operations project S248).
+- The contact footer and the company quality-score line are skipped while Ulak has no public screen; they are
+  raised with the owner when it opens one (owner, operations S274: "may skip them for now").
+
+## 7. Invariants and traps
 - Every error response is `{ error, retryable, detail }`.
-- `received_at` is the sort key of every list except a user's poll, which follows `last_activity_at`
-  (`docs/spec.md`); `last_activity_at` is the only retention clock.
-- Deployment values live in gitignored `wrangler.*.jsonc` and Wrangler secrets; commit only the
-  `.example` files with `REPLACE_ME` placeholders.
-- This repository is public. Its notes files describe Ulak and nothing else: no hostnames,
-  tokens, ids, or names of the operator's other projects.
+- `received_at` is the sort key of every list except a user's poll, which follows
+  `last_activity_at` (`docs/spec.md`); `last_activity_at` is the only retention clock. Tests hold
+  both.
+- No captcha, AI provider or password sign-in in the source; a test holds it.
+- No session reads the text of a live message (message, context, contact address, error text,
+  replies, mail content) from the panel, the database or an export: the privacy text promises a
+  person reads it and no AI service receives it. Live queries select ids, statuses, dates, counts.
+- Deployment values live in git-ignored `wrangler.*.jsonc` and Wrangler secrets; only the `.example`
+  files with `REPLACE_ME` placeholders are committed.
+- This repository and its CI log are public: no hostnames, tokens, ids or names of the operator's
+  other projects or mail vendor in any committed file or commit. `test/docs.test.ts` checks every
+  unpushed commit against a hashed list of those names.
+- The mail hash secret never changes once mail has been sent: it keys stored address hashes.
+- The quiet-clock tests `test/retention.test.ts:16` and `test/legalKeeping.test.ts:173` are cited in
+  the legal register; moving them means telling the legal adviser.
+- Machine and platform traps (D1's 100-bind limit, the first cron after a deploy, test doubles,
+  `vi.mock` with the API Worker, mixed line endings): `memory/MEMORY.md`.
 
-## Decisions
-- No end-user accounts (spec, agent recommendation, approved S13).
-- The admin panel signs in with Google only; the three-way sign-in rule covers sign-ins the public uses. (agent recommendation, approved S27)
-- Ulak carries the apps' communication with people outside the company, both ways (owner S11: "it will handle all the external communication of all our apps"); messages between the company's own agents and the company mailbox are not Ulak's (the operations project S248).
+## 8. Names
+Workers `ulak-api`, `ulak-admin`, `ulak-images`; D1 database `ulak`; R2 bucket `ulak-images`;
+repository `Fabervant/Ulak`. Live hostnames and app ids: `private/brief.md`.
