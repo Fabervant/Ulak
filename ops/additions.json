@@ -6,6 +6,13 @@
       "where": "CLAUDE.md",
       "replaces": "the short CLAUDE.md of 2026-12-08 (stack, conventions, three Decisions)",
       "added": "2026-12-09"
+    },
+    {
+      "kind": "fact",
+      "what": "brief gaps found by the brief test (R37) filled: the probe needs the owner's yes, /v1/notify in the client contract, CI and test commands, mail preconditions, two mail traps; all carried from existing records",
+      "where": "CLAUDE.md",
+      "replaces": "the brief of 2026-12-09 that read the probe as permission and named notices in a contract that lacked them",
+      "added": "2026-12-09"
     }
   ]
 }

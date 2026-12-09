@@ -22,8 +22,9 @@ keep the key on the server and relay messages from there.
 | `GET` | `/v1/messages?user_ref=…&since=…` | poll for status and replies |
 | `DELETE` | `/v1/messages?user_ref=…` | delete everything a user sent, from your account-deletion path |
 | `POST` | `/v1/images` | upload one image before submitting, if the operator enabled images for your app |
+| `POST` | `/v1/notify` | send the operator a short notice from your server (see Owner notices) |
 
-Every request carries `Authorization: Bearer <app key>`.
+Every request carries `Authorization: Bearer <app key>`, except a notice, which takes its own key.
 
 ## Submit
 
@@ -168,6 +169,46 @@ DELETE /v1/messages?user_ref=<ref>
 Hard-deletes every message, reply and image that `user_ref` sent to your app. Call it from your
 account-deletion flow. Returns `{"deleted_messages": n, "kept_legal_copies": k}`: `k` legal documents
 of that person are kept by the seller's legal duty, with the `user_ref` removed (see Legal documents).
+
+## Owner notices
+
+If the operator turned on *owner notices* for your app, your app's server can send the operator a
+short note (a reminder, a scheduled nudge) on the same channel that announces new messages.
+
+```
+POST /v1/notify
+Authorization: Bearer ulak_notice_myapp_…
+Content-Type: application/json
+```
+
+```json
+{"text": "Weekly pick is due tomorrow"}
+```
+
+- **The notice key.** A notice takes its own key, `ulak_notice_<app>_<48 hex characters>`, issued
+  on the operator's admin surface, shown once, and kept on your server only. Issuing a new one ends
+  the old. The app key is refused here.
+- **Server to server only.** A request with an `Origin` header is refused (`403 server_only`).
+- **Text.** Line breaks, other control characters and bidirectional overrides each become a single
+  space; the result is 1 to 500 characters after trimming, sent as plain text prefixed with
+  `[<app id>]`. Ulak never stores it: it keeps only one row (id, app, time) for a day, to count the
+  ceiling. Send ids and counts, not what a user wrote.
+- **Ceiling.** 10 notices per app in any 24 hours, exact. A `429` carries `Retry-After`, the seconds
+  until the oldest notice in the window leaves it. A notice that fails to reach the channel gives
+  its place back.
+- **The answer is final.** Ulak sends the notice before it answers, so `201` means it reached the
+  channel.
+
+| Status | Code | Retry |
+|---|---|---|
+| 201 | sent: `{"id"}` | n/a |
+| 400 | `invalid_request` (adds `field`) | no: fix the request |
+| 401 | `invalid_notice_key` | no |
+| 403 | `server_only`, `notify_disabled` | no |
+| 413, 415 | body too large, not JSON | no |
+| 429 | `rate_limited` | after `Retry-After` |
+| 503 | `notifier_unconfigured` (the instance has no working channel) | no |
+| 503 | `notifier_unavailable` (the channel refused) | yes, after a minute |
 
 ## Sending mail
 

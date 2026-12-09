@@ -4,8 +4,9 @@ Ulak (Turkish for *courier*) is a small, self-hostable support-message service. 
 your apps taps "contact support", writes a message (or the app sends a crash report on the user's
 behalf), and sends it. Ulak saves the message durably first, then pings you on Telegram. You read,
 classify and reply from one admin surface that shows every app, and the reply travels back to the
-user inside the app that sent the message. An assistant such as Claude Code can read the messages
-through a token-protected admin API and draft replies with the app's code in view.
+user inside the app that sent the message. An assistant such as Claude Code can list the messages
+and their particulars through a token-protected admin API, never what the sender wrote, and help
+the operator with the app's code in view (section 12).
 
 Ulak is one shared service, not a bot per app. Its defining property is a single place that can
 answer "has anyone written to me today" across every app you run.

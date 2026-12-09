@@ -20,7 +20,7 @@ In `private/brief.md` (imported above). The to-do list and the owner's open orde
 - The contract an app integrates against: `docs/client-contract.md` (messages, polling, deletion,
   images, notices, mail, legal documents, CORS). Any change to it is told to every app it affects,
   and their answer is awaited, before it is built.
-- The behaviour: `docs/spec.md` (support channel and owner notices) and
+- The behaviour: `docs/spec.md` (support channel; owner notices in section 14) and
   `docs/specs/2026-10-24-communication-service.md` (mail, legal documents, inbound mail, phases;
   approved by the owner 2026-10-28).
 - Running a copy: `docs/self-hosting.md`. The privacy text an operator publishes:
@@ -34,15 +34,26 @@ In `private/brief.md` (imported above). The to-do list and the owner's open orde
 
 ## 5. Run, test, release, check
 - `npm test` runs `vitest run --reporter verbose` (never a quiet reporter); `pretest` first rebuilds
-  `test/hygiene-manifest.json`, which the public-repository test scans. `npm run typecheck`.
+  `test/hygiene-manifest.json`, which the public-repository test scans. `npm run typecheck`. The
+  assistant tool's own tests: `cd mcp && npm run build && npm test`.
+- Every test runs on each change while a full run stays under 5 minutes (about 30-60 s now); past
+  that, a per-test coverage map replaces it (to-do list).
+- The pre-push hook refuses a push when gitleaks finds a secret in the pushed commits, then runs the
+  shared test picker (`test-impact.json`); when the picker reports `STALE MAP` it runs nothing, so
+  run `npm test` yourself. CI (`.github/workflows/ci.yml`, every push): gitleaks over the whole
+  history, `npm run hygiene`, `npm run typecheck`, `npm test`, then the `mcp/` build and tests.
 - Local: `npm run dev:api`, `dev:admin`, `dev:images`; `npm run migrate:local`.
 - Release: `npm run migrate:remote` when a migration is new, then `deploy:api`, `deploy:admin`,
   `deploy:images` as changed (`deploy:api` first checks the mail settings). A deploy reaches the
-  apps in use, so it waits for the owner's word. Note the version ids and a D1 bookmark before it.
-- Check for real: read the live Worker with a throwaway app and `npx wrangler tail` (method in
-  memory), then remove what the probe made. Admin screens: render locally and shoot with headless
-  Edge; the live panel needs the owner's Google sign-in, so ask him for one look.
-- The pre-push hook refuses a push when gitleaks finds a secret or an affected test fails.
+  apps in use, so it waits for the owner's word. Note the version ids and a D1 bookmark before it;
+  after it, write in `private/brief.md` which commit each Worker now runs.
+- Check for real: creating anything on the live instance, a probe app included, is the owner's
+  call; ask first. With his yes, read the live Worker through a throwaway app and
+  `npx wrangler tail` (method in memory), then delete what the probe made and read the counts back.
+  Reading live columns that hold no sender text needs no probe. Admin screens: render locally and
+  shoot with headless Edge; the live panel needs the owner's Google sign-in, so ask him for one look.
+- Mail: no live mail goes out before the operations project has brought the owner the vendor
+  purchase (letter it first), and each live test mail needs the owner's word.
 
 ## 6. Decisions in force
 - No end-user accounts: Ulak knows a user only by the app's opaque `user_ref` (2026-10-28, the
@@ -72,6 +83,10 @@ In `private/brief.md` (imported above). The to-do list and the owner's open orde
 - The mail hash secret never changes once mail has been sent: it keys stored address hashes.
 - The quiet-clock tests `test/retention.test.ts:16` and `test/legalKeeping.test.ts:173` are cited in
   the legal register; moving them means telling the legal adviser.
+- Transactional mail is deduplicated by its key for 7 days: an app with `retention_days` under 7
+  could send a mail twice when it repeats a key after the row is gone.
+- Mail addresses compare trimmed and lower-cased only, so `name+1@host` and `name@host` are two
+  addresses.
 - Machine and platform traps (D1's 100-bind limit, the first cron after a deploy, test doubles,
   `vi.mock` with the API Worker, mixed line endings): `memory/MEMORY.md`.
 

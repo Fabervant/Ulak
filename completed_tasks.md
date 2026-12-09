@@ -1,5 +1,12 @@
 # Completed tasks
 
+## Session 36 — 2026-12-09
+
+- **Brief test gaps (the operations project's S455 letter, roadmap R37), all eight fixed:** `CLAUDE.md` section 5 now says a live probe app is the owner's call and asks first; `/v1/notify` added to `docs/client-contract.md` (section Owner notices, endpoint table) and the brief points at `docs/spec.md` section 14; the brief gains CI's steps, the `mcp/` test command, the run-every-test rule and the picker's STALE MAP, the two live-mail preconditions, and two mail traps (7-day idempotency vs `retention_days` under 7; addresses compare trimmed and lower-cased only).
+- **Private brief:** the second client's full hold (list order, DELETE answer, poll floor; the first client told too); who waits on whom; live versions read 2026-12-09: all three Workers run commit `9ef9bb8`, `main` ahead by `185f5ca` (not deployed); no app holds a send key (read live); the uptime monitor on the admin status path.
+- **Records:** `docs/spec.md` intro no longer says the assistant reads messages; `memory/todo.md` outside waits filled; memory live-state and index lines corrected; `ops/additions.json` gains the fact entry.
+- Letters: the operations project answered in one line; its S455 letter archived. Not done: the backup line to Counsel (next session).
+
 ## Session 35 — 2026-12-09
 
 - **Project brief (roadmap R27, R46):** `CLAUDE.md` rewritten as the brief: what Ulak is, where the client contract and specs are, run/test/release/check, Decisions sorted (no end-user accounts S13, Google-only admin S27, external communication S11, footer and quality-score line skipped while no public screen, owner operations S274), invariants and traps. State, goal, the client list (four apps), hostnames and identifiers moved to the git-ignored `private/brief.md`, which `CLAUDE.md` imports, because the repository is public; `.gitignore` gains `private/`. The public-repository name test caught one line and it was reworded.
