@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "kind": "fact",
+      "what": "CLAUDE.md rewritten as the project brief that roadmap v33 R27 and R46 require; its lines carry over the existing spec, conventions, tests and Decisions, and add no agent rule",
+      "where": "CLAUDE.md",
+      "replaces": "the short CLAUDE.md of 2026-12-08 (stack, conventions, three Decisions)",
+      "added": "2026-12-09"
+    }
+  ]
+}
