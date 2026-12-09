@@ -1,5 +1,18 @@
 # Completed tasks
 
+## Session 34 — 2026-12-09
+
+- **R53 backup of D1 and R2 (the operations project runs it):** answered its plan by letter: the copy may run now,
+  and the legal adviser reviews the privacy-template line ("encrypted backup copies, kept up to 30 days") after the
+  first copy. No deletion log. The SELECT dump should carry `d1_migrations` and every CREATE from `sqlite_master`;
+  the schema has no BLOB columns or triggers (migrations 0001-0008). `memory/todo.md` R53 line updated.
+- **[K24] old scratch in tmp/ cleared:** owner S34: "you may clear the old scratch files". 263 files (old logs, a
+  commit message, an admin-panel screenshot, its render scripts and a throwaway browser profile) moved through
+  safe_delete.py to the restorable holding folder. Kept per his S21 answer: `tmp/s20/test_mail.py` and
+  `tmp/comms-research.md`.
+- **Not finished:** the backup copy waits on the owner's two read-only Cloudflare tokens.
+- No code changed.
+
 ## Session 33 — 2026-12-08
 
 - **[K23] done (`185f5ca`):** `CLEARED` exported from `src/core/mail/outbox.ts`; `webhook.ts` uses it instead of its
