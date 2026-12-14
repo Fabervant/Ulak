@@ -291,5 +291,12 @@ support messages and state the retention period you configured.
 region in words (for example `WEUR` is Western Europe). `{{CONTROLLER_COUNTRY}}` is the country the
 controller is in.
 
+`{{BACKUP_LOCATION}}` names where your backup copies are kept and who controls them (for example "a
+backup disk in Türkiye under Fabervant's control"). The "Backup copies" section describes a daily,
+encrypted copy whose deleted data is gone within 32 days, that erases nothing until a newer copy has
+been checked, and whose restores delete again what was deleted after the copy. If your backups
+differ, rewrite that section to match them before you publish; if you keep none, remove it and the
+three lines that point to it.
+
 Owner notices (`POST /v1/notify`) reach the operator on the same Telegram chat. Apps must not put
 end-user data in operator notices.

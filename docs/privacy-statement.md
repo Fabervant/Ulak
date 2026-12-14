@@ -44,6 +44,19 @@ and (f)).
 {{RETENTION_DAYS}} days after the last activity on the message (its arrival, the last reply, or the
 last status change), after which it is deleted automatically together with its replies and images.
 
+## Backup copies
+
+Once a day, everything the service stores (messages, replies, images and the mail records below) is
+copied, encrypted, to {{BACKUP_LOCATION}}, so that the service can be restored after a failure. The
+copies are read for nothing else. Data deleted from the service, automatically or on request, is
+erased from the copies within 32 days of its deletion, as long as the daily copying succeeds.
+Nothing is erased from the copies until a newer copy has been made and checked, so if copying fails,
+the older copies stay until it succeeds again. If the service is ever restored from a copy, what was
+deleted after that copy was made is deleted again.
+
+Why: our legitimate interest in not losing your messages to a failure, and our duty to keep your
+data secure (Turkish Personal Data Protection Law, art. 5(2)(f) and art. 12(1)).
+
 ## Deletion on request
 
 If the app offers account deletion, deleting your account also deletes every support message you
@@ -59,13 +72,13 @@ deliver it.
 
 Until the mail is handed to {{MAIL_VENDOR}}, or given up because it could no longer be useful (each
 mail carries its own expiry, at most 24 hours), the service holds your address and the mail's text.
-Both are deleted at that moment. After that it keeps only: which app sent it, the kind and name of
-the mail (such as `password_reset`), its language, when it was sent and whether it was delivered,
-bounced or marked as spam, {{MAIL_VENDOR}}'s reference for it, the app's opaque account reference if
-the app gave one, and a code made from your address with a secret key. That code cannot be turned
-back into your address; it differs in every app, so no list is ever merged across apps. It is used
-to limit an app to 10 mails an hour to one address, to stop mail to an address that bounced or
-marked a mail as spam, and to delete your records when you ask.
+Both are deleted at that moment, apart from the backup copies above. After that it keeps only: which
+app sent it, the kind and name of the mail (such as `password_reset`), its language, when it was
+sent and whether it was delivered, bounced or marked as spam, {{MAIL_VENDOR}}'s reference for it,
+the app's opaque account reference if the app gave one, and a code made from your address with a
+secret key. That code cannot be turned back into your address; it differs in every app, so no list
+is ever merged across apps. It is used to limit an app to 10 mails an hour to one address, to stop
+mail to an address that bounced or marked a mail as spam, and to delete your records when you ask.
 
 Why: to deliver a mail you asked for or that your account needs (the contract with you), and to
 stop mail to addresses that bounce or complain (a legitimate interest in not sending unwanted mail).
@@ -74,8 +87,9 @@ No mail carries a tracking pixel, open or click tracking, or a rewritten link. N
 sent.
 
 These records are deleted {{RETENTION_DAYS}} days after their last activity, or at once when the app
-deletes your account or you ask for deletion by address. {{MAIL_VENDOR}} keeps its own delivery log
-of each mail for 60 days; the mail's text is not stored there. This service cannot delete that log.
+deletes your account or you ask for deletion by address (backup copies: see above). {{MAIL_VENDOR}}
+keeps its own delivery log of each mail for 60 days; the mail's text is not stored there. This
+service cannot delete that log.
 
 ## Documents after a purchase
 
@@ -124,11 +138,12 @@ at the latest.
 ## Where
 
 The service runs on Cloudflare's infrastructure, and messages and images are stored in
-{{STORAGE_REGION}}. Notifications of new messages are delivered to the operator through Telegram,
-a provider outside {{CONTROLLER_COUNTRY}}; each notification contains only the app's name, the
-platform (such as iOS or Android), whether it is a message or a crash report, and a link with a
-random identifier that opens the message in {{CONTROLLER_NAME}}'s admin panel, which only the
-operator can sign in to. It contains nothing you wrote.
+{{STORAGE_REGION}}. Backup copies are kept on {{BACKUP_LOCATION}}. Notifications of new messages are
+delivered to the operator through Telegram, a provider outside {{CONTROLLER_COUNTRY}}; each
+notification contains only the app's name, the platform (such as iOS or Android), whether it is a
+message or a crash report, and a link with a random identifier that opens the message in
+{{CONTROLLER_NAME}}'s admin panel, which only the operator can sign in to. It contains nothing you
+wrote.
 
 Mails are delivered through {{MAIL_VENDOR}} ({{MAIL_VENDOR_REGION}}). Delivering a mail means your
 address and the mail's text leave Türkiye: {{MAIL_VENDOR}} processes them in {{MAIL_VENDOR_REGION}}.
