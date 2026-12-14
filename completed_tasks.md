@@ -1,5 +1,11 @@
 # Completed tasks
 
+## Session 38 — 2026-12-14
+
+- **R53 backup line in the privacy template, by our own legal reading (legal-research procedure; a fresh helper as the second look, twice):** `docs/privacy-statement.md` gains "Backup copies": daily encrypted copies on `{{BACKUP_LOCATION}}`, deleted data gone within 32 days while copying succeeds, nothing erased before a newer copy is checked, a restore deletes again; the "deleted at that moment / at once" lines and "Where" point to it; `docs/self-hosting.md` explains the placeholder (`d421c83`). The planned "kept up to 30 days" was short: images reach about day 32, D1 copies about day 31 (the operations project's `scripts/m_backup_pull.py:296, 317-321, 448-475`). KVKK art. 5(2)(f) and 12(1) read from mevzuat.gov.tr 1.5.6698.pdf this session. The restore promise is a manual duty, recorded in `private/brief.md`.
+- Letter to the operations project (`2026-12-14-ulak-s38-r53-backup-line-in-privacy-statement-two-findings.md`): 32 not 30 in its sources note; stale runbook line on Telegram alerts; erasure only on a proven run; its wrap-up cost tool writes names of the vendor and other projects into Ulak's public `docs/task-cost-history.md`.
+- Not done: `docs/task-cost-history.md` left uncommitted (fails `test/docs.test.ts:81`, public-repo hygiene) until the operations project answers. `npm test`: 560 passed, 1 failed, the failure that file alone.
+
 ## Session 37 — 2026-12-14
 
 - **Move to the new setup (the operations project's S485 letter; his S462 and S485):** the old brief became `docs/BRIEF.md` (adds Goal, Release, and the no-agent-reads-message-text rule in Decisions with its source); notes moved to `docs/notes/` (public) and the git-ignored `private/notes/` (what names clients, hostnames, ids or the vendor); the to-do and put-off lists moved to `TASKS.md`, the state to `STATE.md`; no item dropped, the move check prints "all there". The short session file, `STATE.md` and `TASKS.md` are git-ignored: the session file's required first line names another of the operator's projects. `ops/additions.json`, `skipped_issues.md` and `autoMemoryDirectory` removed; `test-impact.json` lists the three new files as none; the hygiene test's comment points at the brief. Lines that sent work to the closed legal adviser now name it Ulak's own work.
