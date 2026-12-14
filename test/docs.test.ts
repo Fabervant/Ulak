@@ -4,7 +4,7 @@ import manifest from "./hygiene-manifest.json";
 
 // The manifest is produced by scripts/hygiene-manifest.mjs from `git ls-files` and holds every
 // committed text file's content. Regenerate it before running the suite: `npm run hygiene`.
-// It also holds the CLAUDE.md rules a scan of the source can decide.
+// It also holds the docs/BRIEF.md rules a scan of the source can decide.
 
 const forbidden: Array<{ name: string; re: RegExp }> = [
   { name: "Telegram bot token", re: /\b\d{8,10}:[A-Za-z0-9_-]{35}\b/ },

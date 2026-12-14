@@ -1,5 +1,9 @@
 # Completed tasks
 
+## Session 37 — 2026-12-14
+
+- **Move to the new setup (the operations project's S485 letter; his S462 and S485):** the old brief became `docs/BRIEF.md` (adds Goal, Release, and the no-agent-reads-message-text rule in Decisions with its source); notes moved to `docs/notes/` (public) and the git-ignored `private/notes/` (what names clients, hostnames, ids or the vendor); the to-do and put-off lists moved to `TASKS.md`, the state to `STATE.md`; no item dropped, the move check prints "all there". The short session file, `STATE.md` and `TASKS.md` are git-ignored: the session file's required first line names another of the operator's projects. `ops/additions.json`, `skipped_issues.md` and `autoMemoryDirectory` removed; `test-impact.json` lists the three new files as none; the hygiene test's comment points at the brief. Lines that sent work to the closed legal adviser now name it Ulak's own work.
+
 ## Session 36 — 2026-12-09
 
 - **Brief test gaps (the operations project's S455 letter, roadmap R37), all eight fixed:** `CLAUDE.md` section 5 now says a live probe app is the owner's call and asks first; `/v1/notify` added to `docs/client-contract.md` (section Owner notices, endpoint table) and the brief points at `docs/spec.md` section 14; the brief gains CI's steps, the `mcp/` test command, the run-every-test rule and the picker's STALE MAP, the two live-mail preconditions, and two mail traps (7-day idempotency vs `retention_days` under 7; addresses compare trimmed and lower-cased only).

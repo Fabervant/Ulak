@@ -30,3 +30,9 @@ tmp/
 
 # The brief's private part: state, clients, hostnames; imported by CLAUDE.md
 private/
+
+# The session file, the state and the open work name the operator's other projects, clients and hostnames, so they
+# stay out of this public repository; the brief is docs/BRIEF.md
+CLAUDE.md
+STATE.md
+TASKS.md

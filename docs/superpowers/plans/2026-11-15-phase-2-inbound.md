@@ -10,7 +10,8 @@ this plan is built before the owner approves it.
 **Approved, built ahead, deployed after the gates:** agent recommendation, approved S23 ("Approve, build now (Recommended)")
 (agent recommendation, approved S23).
 
-**Goes live only after:** Counsel closes legal read 10 for each app whose channel opens (per app: its replies and
+**Goes live only after:** legal read 10 is closed (Ulak's own legal work since the company's legal adviser
+closed, 2026-12-11) for each app whose channel opens (per app: its replies and
 its forwarded mailbox, including whether any of it can be seen by another person); the inbound subdomain's DNS
 (operations, with the owner's go); the owner's word on the deploy. Each app's channel opens on its own, after its own
 read 10: the per-app switches below stay off until then. The AI-assistant row of read 1 is answered (Counsel S3,

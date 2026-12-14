@@ -419,7 +419,7 @@ in that store. Operations would set up each store identity with the narrowest ro
    each session is itself an AI service abroad. The privacy statement promises that a person reads the message and
    nothing is sent to an AI service. If that ever changes, the published statement says so before the first message
    is read (the assistant named, Claude by Anthropic, United States, with Anthropic back in the processor and
-   transfer lines), reviewed by Counsel first.
+   transfer lines), after its legal check (Ulak's own since the company's legal adviser closed, 2026-12-11).
 
    Options 0, 1 and 2 keep the number of companies unchanged; only option 3 adds one. Phase 0 is not gated by this
    table: it builds the send path and sends nothing to a real person, and no existing flow waits on the standard

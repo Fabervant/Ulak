@@ -7,7 +7,7 @@
  },
  "global": ["package.json", "package-lock.json", "tsconfig.json", "vitest.config.ts", "wrangler.test.jsonc",
             "migrations/", "test/setup.ts", "test/helpers.ts", "test/fixtures/", ".github/", "scripts/", ".githooks/"],
- "none": ["LICENSE"],
+ "none": ["LICENSE", "CLAUDE.md", "STATE.md", "TASKS.md"],
  "map": [
   ["mcp/", ["mcp", "hygiene"]],
   ["src/", ["unit"]],
