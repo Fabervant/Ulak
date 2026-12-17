@@ -9,9 +9,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
 done
 # Refuse to push if a test this change can affect fails; CI confirms, it should not discover. The shared
 # picker reads test-impact.json and runs inside the shared CPU pool; without them, every test runs.
-HOOKS="$HOME/.claude/hooks"
-if [ -f "$HOOKS/pick_tests.py" ] && [ -f "$HOOKS/cpu_pool.py" ]; then
-  python "$HOOKS/cpu_pool.py" run -- python "$HOOKS/pick_tests.py"
+# Home of the shared tools since FabervantOps S489 (redesign T1).
+TOOLS="C:/fabervant/CompanyKnowledge/tools"
+if [ -f "$TOOLS/pick_tests.py" ] && [ -f "$TOOLS/cpu_pool.py" ]; then
+  python "$TOOLS/cpu_pool.py" run -- python "$TOOLS/pick_tests.py"
 else
   npm test
 fi || { echo "pre-push: a test failed; push refused"; exit 1; }

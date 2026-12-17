@@ -56,6 +56,15 @@ spec's phases 0-4 in order, each live only with his word.
 ## Release
 - Who releases: the live instance serves the apps in use, so every deploy and every remote
   migration waits for the owner's word. A push deploys nothing.
+- Before each release, or anything with the same effect (store declaration, live price, campaign,
+  production migration): `C:/fabervant/CompanyKnowledge/procedures/release.md` (a second look at
+  material changes); `python C:/fabervant/CompanyKnowledge/tools/release_check.py <released commit>`
+  lists the candidates; the result goes in the release record, `docs/releases/<date>-<commit>.md`.
+  For Ulak that is before `migrate:remote`, `deploy:api`, `deploy:admin` and `deploy:images`, and
+  also before these, which reach real people without a deploy: a `wrangler secret put` or a
+  `wrangler d1 execute --remote` on the live instance; an app given a mail send key or a new
+  allowed origin in the admin; a change to `docs/privacy-statement.md` that apps copy into their
+  published texts.
 - How: `npm run migrate:remote` when a migration is new, then `deploy:api`, `deploy:admin`,
   `deploy:images` as changed (`deploy:api` first checks the mail settings). Before it, note each
   Worker's version id (`npx wrangler deployments list -c wrangler.<api|admin|images>.jsonc`) and a
