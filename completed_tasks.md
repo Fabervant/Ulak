@@ -1,5 +1,11 @@
 # Completed tasks
 
+## Session 39 — 2026-12-17
+
+- **Three operations-project letters settled (`09fb7e0`):** `docs/BRIEF.md` Release now sends each release, and anything with the same effect, to `procedures/release.md` and `release_check.py` first, with the result in `docs/releases/<date>-<commit>.md`; it names `migrate:remote` and the three deploys, and four ways that reach people without a deploy (`wrangler secret put`, remote `d1 execute`, an app's send key or allowed origin in the admin, the privacy-statement template). `.githooks/pre-push` uses `C:/fabervant/CompanyKnowledge/tools` (T1); the letter said no old path was left, it was, and the operations project agreed. Run: the hook's dry run and the real push, all picked tests passed (40 s); CI success on `09fb7e0`.
+- **Cost record:** with the operations project's fixed writer (its S486 letter) `docs/task-cost-history.md` rewritten and committed; `test/docs.test.ts` 163 passed, no private names in it. S38's known problem closed.
+- Not done: the owner's order to check every list on the Cockpit panel (letter of 2026-12-15) not yet worked on.
+
 ## Session 38 — 2026-12-14
 
 - **R53 backup line in the privacy template, by our own legal reading (legal-research procedure; a fresh helper as the second look, twice):** `docs/privacy-statement.md` gains "Backup copies": daily encrypted copies on `{{BACKUP_LOCATION}}`, deleted data gone within 32 days while copying succeeds, nothing erased before a newer copy is checked, a restore deletes again; the "deleted at that moment / at once" lines and "Where" point to it; `docs/self-hosting.md` explains the placeholder (`d421c83`). The planned "kept up to 30 days" was short: images reach about day 32, D1 copies about day 31 (the operations project's `scripts/m_backup_pull.py:296, 317-321, 448-475`). KVKK art. 5(2)(f) and 12(1) read from mevzuat.gov.tr 1.5.6698.pdf this session. The restore promise is a manual duty, recorded in `private/brief.md`.
