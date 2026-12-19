@@ -254,8 +254,9 @@ The scheduled job retries unnotified messages up to 5 attempts.
 
 One unattended check exists, `GET /api/checks` on the admin API. It asserts on results, never on
 liveness: messages older than 10 minutes with no notification and fewer than 5 attempts are a
-breach; messages past their retention are a breach; unclaimed images older than 30 minutes are a
-breach. Any breach answers `503` with the counts, otherwise `200`. A test plants a breaching row
+breach; messages more than 90 minutes past their retention are a breach, and so are unclaimed images
+more than 90 minutes past their 15-minute claim window (the cleanup runs hourly, so a due row may
+wait up to an hour; 90 minutes means a run was missed). Any breach answers `503` with the counts, otherwise `200`. A test plants a breaching row
 and proves the check goes red. Point an external uptime monitor at it.
 
 ## 11. Client contract

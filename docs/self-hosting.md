@@ -160,9 +160,10 @@ GET https://<admin host>/api/checks
 Authorization: Bearer ulak_admin_...
 ```
 
-It answers `200` when every message was notified within ten minutes, nothing is past its retention,
-and no uploaded image is orphaned. It answers `503` with the counts otherwise. This is the one check
-that tells you the notifier is silently failing while you believe nobody wrote.
+It answers `200` when every message was notified within ten minutes and the hourly cleanup is not
+overdue (no message past its retention, and no orphaned image past its claim window, for over 90
+minutes). It answers `503` with the counts otherwise. This is the one check that tells you the
+notifier is silently failing while you believe nobody wrote.
 
 ## Outbound mail (optional)
 

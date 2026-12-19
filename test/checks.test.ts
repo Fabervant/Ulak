@@ -53,6 +53,30 @@ describe("runChecks", () => {
     expect(r.ok).toBe(false);
     expect(r.past_retention).toBe(1);
   });
+  // The cleanup runs once an hour, so a row can wait up to an hour after it falls due.
+  it("stays green while a due message waits for the hourly cleanup, red once a run was missed", async () => {
+    await createApp(env.DB, "demo");
+    const m = (await insertMessage(env.DB, mk(), "pending")).row;
+    const at = async (minutesPast: number) => {
+      const old = addMinutes(nowIso(), -(90 * 24 * 60 + minutesPast));
+      await env.DB.prepare("UPDATE messages SET received_at=?, last_activity_at=?, notified_at=? WHERE id=?").bind(old, old, old, m.id).run();
+      return runChecks(env.DB);
+    };
+    expect((await at(61)).ok).toBe(true);
+    expect((await at(91)).past_retention).toBe(1);
+  });
+  it("stays green while an unclaimed image waits for the hourly cleanup, red once a run was missed", async () => {
+    await createApp(env.DB, "demo");
+    await env.DB.prepare(
+      "INSERT INTO images (id,app,message_id,user_ref,r2_key,content_type,bytes,width,height,created_at) VALUES ('i','demo',NULL,NULL,'k/i','image/jpeg',1,1,1,?)",
+    ).bind(nowIso()).run();
+    const at = async (age: number) => {
+      await env.DB.prepare("UPDATE images SET created_at=? WHERE id='i'").bind(addMinutes(nowIso(), -age)).run();
+      return runChecks(env.DB);
+    };
+    expect((await at(76)).ok).toBe(true);
+    expect((await at(106)).ok).toBe(false);
+  });
 });
 
 describe("admin tokens", () => {

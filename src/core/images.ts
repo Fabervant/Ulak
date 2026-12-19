@@ -7,7 +7,7 @@ import { nowIso, addMinutes } from "./time";
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const MAX_IMAGE_SIDE = 4096;
-const CLAIM_WINDOW_MIN = 15;
+export const CLAIM_WINDOW_MIN = 15;
 type ImageType = "image/png" | "image/jpeg" | "image/webp";
 
 interface ImageRow {
