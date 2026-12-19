@@ -1,5 +1,13 @@
 # Completed tasks
 
+## Session 40 — 2026-12-19
+
+- **False "down" alarms fixed and live (`a7af4e1`):** the status check went red the moment a message passed its retention, though the cleanup is hourly; it now goes red 90 minutes after a message or an unclaimed image falls due. Two tests failed first, then 566 of 566 passed; CI success. Admin Worker deployed on his S40 "yes" to "Shall I deploy the status check fix to Ulak's live admin panel?"; read back live (200, the renamed field). Record: `docs/releases/2026-12-19-a7af4e1.md`.
+- **Empty image store explained:** the 90-day rule deleted the first test messages. The operations project confirmed it from the backup: the image dated 20 Sep 07:35 UTC, the third alarm began 19 Dec 07:39. Its copy job now accepts an empty store.
+- **His order to check every Cockpit list:** done against the live service, the code and the other projects' files; nothing could be closed, three missing lines added to the to-do list, and stale facts corrected.
+- **A client's player-feedback question answered by letter (five points):** no new feature needed. Open before it builds: how he reads ten languages, and its own legal check for players aged 13 to 17.
+- Not done: whether the first client still wants owner notices (asked by letter); phase 2 still waits on his mail forward test.
+
 ## Session 39 — 2026-12-17
 
 - **Three operations-project letters settled (`09fb7e0`):** `docs/BRIEF.md` Release now sends each release, and anything with the same effect, to `procedures/release.md` and `release_check.py` first, with the result in `docs/releases/<date>-<commit>.md`; it names `migrate:remote` and the three deploys, and four ways that reach people without a deploy (`wrangler secret put`, remote `d1 execute`, an app's send key or allowed origin in the admin, the privacy-statement template). `.githooks/pre-push` uses `C:/fabervant/CompanyKnowledge/tools` (T1); the letter said no old path was left, it was, and the operations project agreed. Run: the hook's dry run and the real push, all picked tests passed (40 s); CI success on `09fb7e0`.
